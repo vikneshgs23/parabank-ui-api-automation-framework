@@ -1,6 +1,7 @@
 package com.automation.tests;
 
 import com.automation.base.BaseTest;
+import com.automation.pages.NavBar;
 import com.automation.pages.RegisterPage;
 import com.automation.utils.UserData;
 import org.testng.Assert;
@@ -42,5 +43,22 @@ public class RegisterTest extends BaseTest {
         List<String> errors = page.getErrorMessages();
         Assert.assertTrue(errors.stream().anyMatch(e -> e.toLowerCase().contains("match")),
                 "Expected a password mismatch error, but got: " + errors);
+    }
+    @Test(groups = {"regression"},
+            description = "Registering with an existing username is rejected")
+    public void duplicateUsernameShouldShowError() {
+        UserData user = UserData.random();
+
+        RegisterPage page = new RegisterPage(getDriver());
+        page.open();
+        page.register(user);
+        Assert.assertTrue(page.isRegistrationSuccessful(), "Precondition: first registration should succeed");
+        new NavBar(getDriver()).logOut();
+
+        page.open();
+        page.register(user);
+        List<String> errors = page.getErrorMessages();
+        Assert.assertTrue(errors.stream().anyMatch(e -> e.toLowerCase().contains("exist")),
+                "Expected a duplicate username error, but got: " + errors);
     }
 }
