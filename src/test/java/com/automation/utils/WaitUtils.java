@@ -8,6 +8,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.function.Function;
 
 public class WaitUtils {
 
@@ -40,5 +41,8 @@ public class WaitUtils {
 
     public boolean waitForTextPresent(By locator, String text) {
         return wait.until(ExpectedConditions.textToBePresentInElementLocated(locator, text));
+    }
+    public <T> T waitUntil(Function<WebDriver, T> condition) {
+        return wait.until(condition);
     }
 }
