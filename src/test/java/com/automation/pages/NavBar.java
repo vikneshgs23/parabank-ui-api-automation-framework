@@ -12,6 +12,7 @@ public class NavBar {
     private final By logOutLink = By.linkText("Log Out");
     private final By accountsOverviewLink = By.linkText("Accounts Overview");
     private final By openNewAccountLink = By.linkText("Open New Account");
+    private final By transferFundsLink = By.linkText("Transfer Funds");
 
     public NavBar(WebDriver driver) {
         this.wait = new WaitUtils(driver);
@@ -35,5 +36,10 @@ public class NavBar {
 
     public void goToOpenNewAccount() {
         wait.waitForClickable(openNewAccountLink).click();
+    }
+
+
+    public void goToTransferFunds() {
+        wait.waitForClickable(transferFundsLink).click();
     }
 }
