@@ -1,7 +1,9 @@
 package com.automation.utils;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -17,6 +19,9 @@ public class WaitUtils {
     public WaitUtils(WebDriver driver) {
         int seconds = ConfigReader.getInt("explicit.wait", 10);
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(seconds));
+        // The page can replace elements mid-read; ChromeDriver sometimes reports that as a
+        // generic WebDriverException instead of a stale-element error. Keep polling instead of failing.
+        this.wait.ignoring(StaleElementReferenceException.class, WebDriverException.class);
     }
 
     public WebElement waitForVisible(By locator) {
@@ -42,6 +47,7 @@ public class WaitUtils {
     public boolean waitForTextPresent(By locator, String text) {
         return wait.until(ExpectedConditions.textToBePresentInElementLocated(locator, text));
     }
+
     public <T> T waitUntil(Function<WebDriver, T> condition) {
         return wait.until(condition);
     }
