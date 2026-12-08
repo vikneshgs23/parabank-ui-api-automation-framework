@@ -30,6 +30,7 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+
       - name: Build ParaBank
         run: mvn -B -f parabank-app/pom.xml clean install -DskipTests
 
@@ -74,3 +75,35 @@ jobs:
           name: screenshots
           path: target/screenshots
           if-no-files-found: ignore
+
+  deploy-report:
+    needs: test
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download report
+        uses: actions/download-artifact@v4
+        with:
+          name: extent-report
+          path: site
+
+      - name: Rename to index.html
+        run: mv site/ExtentReport.html site/index.html
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
