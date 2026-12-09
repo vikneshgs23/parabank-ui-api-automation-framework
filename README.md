@@ -1,6 +1,11 @@
 # ParaBank UI + API Automation Framework
 
+# ParaBank UI + API Automation Framework
+
 ![Regression](https://github.com/vikneshgs23/parabank-ui-api-automation-framework/actions/workflows/regression.yml/badge.svg)
+[![Live Report](https://img.shields.io/badge/Live%20Report-Extent%20Report-blue)](https://vikneshgs23.github.io/parabank-ui-api-automation-framework/)
+
+**[View the latest test report](https://vikneshgs23.github.io/parabank-ui-api-automation-framework/)**, rebuilt on every push to `main`.
 
 End-to-end test automation for [ParaBank](https://parabank.parasoft.com), Parasoft's demo banking application. It combines Selenium UI tests with REST Assured API checks, including hybrid tests that use both in one scenario.
 
@@ -63,6 +68,7 @@ The report is written to `test-output/ExtentReport.html` and failure screenshots
 ## CI
 
 The GitHub Actions workflow builds ParaBank from source, runs it in Docker, and runs the full suite against that local instance. The public demo is a shared site that can return server errors, so a private instance keeps CI reliable. The HTML report is uploaded as a build artifact on every run.
+After every run on `main`, the Extent report is published to GitHub Pages: [live report](https://vikneshgs23.github.io/parabank-ui-api-automation-framework/).
 
 ## Notes
 
